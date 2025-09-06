@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /artisan-ecommerce/
+    
+    # Autoriser l'accès aux assets
+    RewriteRule ^assets/.+ - [L,NC]
+</IfModule>
+
+# Types MIME (essentiel)
+AddType text/css .css
+AddType application/javascript .js
+
+# Désactiver le cache pour le développement
+<IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires 0
+</IfModule>
